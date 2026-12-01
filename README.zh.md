@@ -17,11 +17,11 @@
 
 <!-- README-I18N:END -->
 
-版本 **1.4** 新增按需预览、按内存规模调度 DB 工作进程，以及基于真实引用关系的网格／动画 FBX 导出。查看[发行说明](docs/releases/1.4/RELEASE-NOTES.md)。下方下载链接在 1.4 发行附件发布后生效；源码更新不会自动发布二进制包。
+版本 **1.4** 新增按需预览、按内存规模调度 DB 工作进程，以及基于真实引用关系的网格／动画 FBX 导出。下方下载链接在 1.4 发行附件发布后生效；源码更新不会自动发布二进制包。
 
 **[下载 1.4 安装版](https://github.com/Alanshown/HOK-BetaStudio/releases/download/1.4/HOK-BetaStudio-1.4-win-x64-setup.exe) · [下载 1.4 便携 ZIP](https://github.com/Alanshown/HOK-BetaStudio/releases/download/1.4/HOK-BetaStudio-1.4-win-x64-portable.zip)**
 
-Windows x64 · 源码版本 1.4 · [安装与校验](docs/INSTALL.md#简体中文) · [MIT 许可证](LICENSE)
+Windows x64 · 源码版本 1.4 · [MIT 许可证](LICENSE)
 
 按英雄和皮肤浏览 DB 包，检查 Unity 与非 Unity 文件，预览模型和音频，并批量导出所选资产。C# 后端将解析、预览和导出放在独立于界面的进程中运行。
 
@@ -45,7 +45,7 @@ Windows x64 · 源码版本 1.4 · [安装与校验](docs/INSTALL.md#简体中�
 
 - **导入前也可浏览。** 启动时显示本地英雄与皮肤目录，头像采用斜向多米诺入场动画，并尊重系统减少动态效果设置。
 - **资源同步（1.3）。** 头像通过索引中的 HTTPS 链接加载。启动时读取已生效本地索引，并静默抓取、校验官方目录；仅确认存在差异才显示动态“资源同步”按钮。点击后清空导入 DB 缓存与待重建替换记录，返回英雄首页，以斜向多米诺动画刷新头像。原始 DB 和已完成导出不动，网络失败保留原索引。
-- **打开文件、文件夹或直接拖入。** 递归扫描所有普通子目录，无写死的层数限制。为避免循环，跳过目录联接与符号链接；无权限路径会报告错误。
+- **导入 DB 文件或文件夹。** 可将一个或多个 `.db` 文件直接拖到程序窗口，也可通过“打开文件”选择 DB 文件；还可把文件夹拖入窗口或选择“打开文件夹”，递归扫描所有普通子目录且不设固定层数。请让主 DB、分片及相关文件保持在一起。为避免循环会跳过目录联接与符号链接；无权限路径会报告错误。
 - **依据文件名对位。** `3200010504.db` → 皮肤 `10504` → 英雄 `105`。`_0` 等分片后缀单独处理。无扩展名文件须通过 DB 签名检查。
 - **原皮规则。** `10500` 等以 `00` 结尾的皮肤使用英雄头像并显示“默认皮肤”。未知英雄与皮肤 ID 仍然显示，使用按 ID 固定的占位图。
 - **只显示当前导入范围。** 导入后显示匹配英雄、皮肤及其 DB 文件名。支持按名称或 ID 搜索、资产类型过滤、分页与批量选择。
@@ -110,7 +110,7 @@ HOK-BetaStudio/
 ├── frontend/                # React + TypeScript + Three.js
 ├── vendor/Studio-HoK/        # upstream C# source and attribution
 ├── assets/                  # UI assets, catalog and license notices
-├── docs/                    # documentation and real screenshots
+├── docs/images/             # 程序截图与项目图标
 ├── tooling/                 # build, packaging and verification scripts
 ├── README.md
 ├── README.zh.md
@@ -135,7 +135,7 @@ dotnet run --project backend/Hok.Contracts.Tests -c Release -- .
 dotnet run --project backend/Hok.Catalog.Tests -c Release -- .
 ```
 
-源码编译与完整桌面发行包是不同步骤。原生 FBX／FMOD／编解码组件、媒体工具、素材和打包目录说明见[构建输入](docs/BUILD.md)。不要把第三方二进制复制进 Git 仓库。
+源码编译与完整桌面发行包是不同步骤。原生 FBX／FMOD／编解码组件和媒体工具属于独立构建输入，使用前请核对各自许可；不要把第三方二进制复制进 Git 仓库。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tooling/build-desktop.ps1 -OutputDirectory build/HOK-BetaStudio-1.4-win-x64
@@ -144,16 +144,14 @@ powershell -ExecutionPolicy Bypass -File tooling/package-desktop.ps1 -BuildDirec
 
 演示页面单独维护，不纳入此仓库。上方图像均为真实桌面程序截图。
 
-维护者操作：[PowerShell 提交代码、创建分支、推送与合并 PR 指南](docs/GIT-PR-GUIDE.zh.md)。
-
 <a id="download"></a>
 ## 下载与使用
 
-从[发行页面](https://github.com/Alanshown/HOK-BetaStudio/releases)选择实际已发布版本的 Setup 安装程序或便携 ZIP。源码更新不等于二进制附件已发布；GitHub 自动生成的 **Source code** 是源码，不是可运行程序。参阅[安装、SHA-256 校验与故障排查](docs/INSTALL.md#简体中文)。
+从[发行页面](https://github.com/Alanshown/HOK-BetaStudio/releases)选择实际已发布版本的 Setup 安装程序或便携 ZIP。源码更新不等于二进制附件已发布；GitHub 自动生成的 **Source code** 是源码，不是可运行程序。
 
 解压**整个便携 ZIP**并运行 `HOK BetaStudio.exe`，或者使用 Windows 安装程序。不要将 EXE 与 `worker`、`ui`、`assets` 文件夹分开。自包含 .NET 包仍需要 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download)，Setup 不会自动安装它。目前程序包未进行代码签名。
 
-打开包含主 DB、分片及相关文件的完整目录，依次选择英雄、皮肤、资产，再预览或导出。始终备份原始包，尤其在试用 Beta 重建时。
+导入时，可将一个或多个 `.db` 文件（包括主 DB 和分片）直接拖到程序窗口，也可使用程序的“打开文件”操作选择文件。你也可以将目录拖入窗口，或选择“打开文件夹”递归扫描。请确保 `record.bytes` 等配套文件与 DB 一起可用。导入后选择英雄、皮肤和资产即可预览或导出。尤其在试用 Beta 重建时，请备份原始包。
 
 <a id="verification"></a>
 ## 验证情况
@@ -164,7 +162,7 @@ powershell -ExecutionPolicy Bypass -File tooling/package-desktop.ps1 -BuildDirec
 |---|---|
 | 网格导出（1.4） | 8 个真实网格分别导出 OBJ／FBX 并由独立读取器回读，几何一致；两组桌面样本连续导出通过 |
 | 动画 FBX（1.4） | 6 个合成 FBX 样本回读，验证骨架、根曲线、覆盖控制器片段及动画采样播放 |
-| 按需导入／预览 | 逐一测试 20 个 DB，704,337 条可见资产；原包哈希不变，导入阶段显式预览媒体物化量为零；[范围与限制](docs/LAZY-PREVIEW-VALIDATION.md) |
+| 按需导入／预览 | 逐一测试 20 个 DB，704,337 条可见资产；原包哈希不变，导入阶段显式预览媒体物化量为零 |
 | 资源索引／桌面同步（1.3） | 41 项索引检查与 22 项桌面检查，涵盖真实 CDN 图片、静默检测、缓存清理、三语与多米诺刷新 |
 | 命名识别与递归扫描 | 27 项检查；在 12 层目录中找到 14 个 DB／分片 |
 | 零修改重建基线 | 两组包共 16 项检查，基线输出逐字节一致 |
@@ -172,13 +170,13 @@ powershell -ExecutionPolicy Bypass -File tooling/package-desktop.ps1 -BuildDirec
 | 替换桌面界面 | 11 项检查，包含单选操作和三语 Beta 警告 |
 | BNK 工作进程／桌面 | 8／9 项检查，验证样本包中的六个内嵌媒体条目 |
 
-这些是限定样本的回归结果，不代表兼容所有游戏版本或编解码格式。部分集成脚本需要私人测试目录和本地生成的报告；运行前参阅[构建输入](docs/BUILD.md)。
+这些是限定样本的回归结果，不代表兼容所有游戏版本或编解码格式。部分集成脚本需要私人测试目录和本地生成的报告。
 
 <a id="attribution"></a>
 ## 归属与分发
 
-HOK BetaStudio 原创代码采用 [MIT 许可证](LICENSE)。基于 Studio-HoK／AssetStudio 读取器，保留[上游 MIT 声明](vendor/Studio-HoK/LICENSE)。本许可证不重新授权第三方代码、二进制、游戏美术或商标。见[许可范围](docs/LICENSING.md)、[素材说明](assets/licenses/SOURCES.txt)和[媒体组件说明](assets/licenses/media/NOTICE.txt)。
+HOK BetaStudio 原创代码采用 [MIT 许可证](LICENSE)。基于 Studio-HoK／AssetStudio 读取器，保留[上游 MIT 声明](vendor/Studio-HoK/LICENSE)。本许可证不重新授权第三方代码、二进制、游戏美术或商标。见[素材说明](assets/licenses/SOURCES.txt)和[媒体组件说明](assets/licenses/media/NOTICE.txt)。
 
 HOK 图形加文字的应用图标是生成的项目概念图，不是官方游戏图标。王者荣耀名称、角色、美术和商标属于相应权利人；本项目为独立项目。截图用于说明工具，不授予所展示游戏内容的再分发权。
 
-仅处理你有权使用的素材。公开发布不代表分发审核已通过：游戏素材授权、原生 FBX／FMOD／编解码组件分发条件，以及所附 FFmpeg 构建的对应源码义务，仍在[发行检查清单](docs/RELEASE-CHECKLIST.md)中标为待核实。仓库不对这些组件作统一授权。
+仅处理你有权使用的素材。公开发布不代表获得了游戏素材或第三方组件的再分发许可；本仓库不对这些内容作统一授权。

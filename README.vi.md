@@ -17,11 +17,11 @@
 
 <!-- README-I18N:END -->
 
-Phiên bản **1.4** bổ sung xem trước theo yêu cầu, điều phối worker DB theo bộ nhớ và xuất FBX mesh/hoạt ảnh theo tham chiếu thực. Xem [ghi chú phát hành](docs/releases/1.4/RELEASE-NOTES.md). Các liên kết tải bên dưới chỉ hoạt động sau khi tệp Release 1.4 được đăng; cập nhật mã nguồn không tự phát hành bản nhị phân.
+Phiên bản **1.4** bổ sung xem trước theo yêu cầu, điều phối worker DB theo bộ nhớ và xuất FBX mesh/hoạt ảnh theo tham chiếu thực. Các liên kết tải bên dưới chỉ hoạt động sau khi tệp Release 1.4 được đăng; cập nhật mã nguồn không tự phát hành bản nhị phân.
 
 **[Tải bộ cài 1.4](https://github.com/Alanshown/HOK-BetaStudio/releases/download/1.4/HOK-BetaStudio-1.4-win-x64-setup.exe) · [Tải ZIP portable 1.4](https://github.com/Alanshown/HOK-BetaStudio/releases/download/1.4/HOK-BetaStudio-1.4-win-x64-portable.zip)**
 
-Windows x64 · Mã nguồn phiên bản 1.4 · [Cài đặt và kiểm tra](docs/INSTALL.md#tiếng-việt) · [Giấy phép MIT](LICENSE)
+Windows x64 · Mã nguồn phiên bản 1.4 · [Giấy phép MIT](LICENSE)
 
 Duyệt gói DB theo tướng và trang phục, kiểm tra dữ liệu Unity lẫn dữ liệu khác, xem mô hình, nghe âm thanh và xuất hàng loạt. Backend C# tách việc phân tích, xem trước và xuất khỏi tiến trình giao diện.
 
@@ -45,7 +45,7 @@ Duyệt gói DB theo tướng và trang phục, kiểm tra dữ liệu Unity l�
 
 - **Duyệt trước khi nhập.** Danh mục cục bộ hiển thị tướng và trang phục khi khởi động. Thẻ xuất hiện theo hiệu ứng domino chéo và tôn trọng tùy chọn giảm chuyển động của hệ thống.
 - **Đồng bộ tài nguyên (1.3).** Ảnh được tải từ URL HTTPS trong chỉ mục. Khi khởi động, ứng dụng đọc chỉ mục cục bộ đang áp dụng rồi âm thầm tải và kiểm tra danh mục chính thức. Chỉ khi xác nhận có khác biệt mới hiện nút **Đồng bộ tài nguyên** có hiệu ứng. Áp dụng cập nhật sẽ xóa bộ nhớ đệm DB đã nhập và thay thế đang chờ, trở về danh mục tướng rồi làm mới ảnh theo hiệu ứng domino chéo. DB gốc và tệp đã xuất được giữ nguyên; lỗi mạng không thay đổi chỉ mục đang dùng.
-- **Mở tệp, thư mục hoặc kéo thả.** Quét đệ quy các thư mục con thông thường, không giới hạn độ sâu cố định. Bỏ qua junction và liên kết tượng trưng để tránh vòng lặp; báo lỗi khi không có quyền truy cập.
+- **Nhập tệp DB hoặc thư mục.** Kéo trực tiếp một hay nhiều tệp `.db` vào cửa sổ ứng dụng, hoặc dùng **Open Files** để chọn tệp. Bạn cũng có thể kéo thư mục vào cửa sổ hoặc chọn **Open Folder**; các thư mục con thông thường được quét đệ quy, không giới hạn độ sâu cố định. Giữ DB chính, các shard và tệp liên quan cùng nhau. Bỏ qua junction và liên kết tượng trưng để tránh vòng lặp; báo lỗi khi không có quyền truy cập.
 - **Đối chiếu theo tên.** `3200010504.db` → trang phục `10504` → tướng `105`. Hậu tố phân mảnh như `_0` được xử lý riêng. DB không có phần mở rộng phải vượt qua kiểm tra chữ ký.
 - **Trang phục mặc định.** ID kết thúc bằng `00`, như `10500`, dùng ảnh tướng và nhãn trang phục mặc định. ID tướng hoặc trang phục chưa biết vẫn hiển thị với ảnh thay thế ổn định theo ID.
 - **Phạm vi đã nhập.** Sau khi nhập, chỉ hiển thị tướng và trang phục tương ứng cùng tên DB nguồn. Tìm theo tên hoặc ID, lọc loại tài nguyên, phân trang và chọn hàng loạt.
@@ -110,7 +110,7 @@ HOK-BetaStudio/
 ├── frontend/                # React + TypeScript + Three.js
 ├── vendor/Studio-HoK/        # upstream C# source and attribution
 ├── assets/                  # UI assets, catalog and license notices
-├── docs/                    # documentation and real screenshots
+├── docs/images/             # ảnh chụp và biểu tượng dự án
 ├── tooling/                 # build, packaging and verification scripts
 ├── README.md
 ├── README.zh.md
@@ -135,7 +135,7 @@ dotnet run --project backend/Hok.Contracts.Tests -c Release -- .
 dotnet run --project backend/Hok.Catalog.Tests -c Release -- .
 ```
 
-Biên dịch mã nguồn và tạo bản phân phối desktop đầy đủ là hai bước riêng. Xem [đầu vào xây dựng](docs/BUILD.md) về thư viện FBX/FMOD/codec native, công cụ âm thanh, hình ảnh và bố cục đóng gói. Không chép tệp nhị phân bên thứ ba vào Git.
+Biên dịch mã nguồn và tạo bản phân phối desktop đầy đủ là hai bước riêng. Thư viện FBX/FMOD/codec native và công cụ âm thanh là đầu vào riêng; hãy kiểm tra giấy phép tương ứng và không chép tệp nhị phân bên thứ ba vào Git.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tooling/build-desktop.ps1 -OutputDirectory build/HOK-BetaStudio-1.4-win-x64
@@ -144,16 +144,14 @@ powershell -ExecutionPolicy Bypass -File tooling/package-desktop.ps1 -BuildDirec
 
 Trang trình diễn được duy trì riêng và không nằm trong kho này. Các hình ở trên là ảnh chụp ứng dụng desktop thực tế.
 
-Dành cho người duy trì: [hướng dẫn PowerShell về commit, nhánh, push và hợp nhất PR (tiếng Trung)](docs/GIT-PR-GUIDE.zh.md).
-
 <a id="download"></a>
 ## Tải xuống và sử dụng
 
-Chọn bộ cài Setup hoặc ZIP portable của phiên bản thực sự đã được đăng trên [trang Release](https://github.com/Alanshown/HOK-BetaStudio/releases). Cập nhật mã nguồn không tự phát hành tệp nhị phân. Tệp **Source code** do GitHub tạo không phải ứng dụng chạy được. Xem [cài đặt, kiểm tra SHA-256 và khắc phục sự cố](docs/INSTALL.md#tiếng-việt).
+Chọn bộ cài Setup hoặc ZIP portable của phiên bản thực sự đã được đăng trên [trang Release](https://github.com/Alanshown/HOK-BetaStudio/releases). Cập nhật mã nguồn không tự phát hành tệp nhị phân. Tệp **Source code** do GitHub tạo không phải ứng dụng chạy được.
 
 Giải nén **toàn bộ ZIP portable** rồi chạy `HOK BetaStudio.exe`, hoặc dùng bộ cài Windows. Không tách EXE khỏi các thư mục `worker`, `ui`, `assets`. Gói .NET self-contained vẫn cần [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download); Setup không tự cài runtime này. Hiện các gói chưa được ký mã.
 
-Mở thư mục chứa đầy đủ DB chính, các mảnh và tệp liên quan. Chọn tướng, trang phục, tài nguyên rồi xem trước hoặc xuất. Luôn sao lưu gói gốc, đặc biệt khi thử đóng gói lại Beta.
+Để nhập, hãy kéo trực tiếp một hoặc nhiều tệp `.db`—gồm DB chính và các shard nếu có—vào cửa sổ ứng dụng, hoặc dùng thao tác **Open File** để chọn tệp. Bạn cũng có thể kéo thư mục vào cửa sổ hoặc chọn **Open Folder** để quét đệ quy. Giữ `record.bytes` và các tệp đi kèm khác ở vị trí ứng dụng có thể truy cập. Sau khi nhập, chọn tướng, trang phục và tài nguyên để xem trước hoặc xuất. Luôn sao lưu gói gốc, đặc biệt khi thử đóng gói lại Beta.
 
 <a id="verification"></a>
 ## Kiểm chứng
@@ -164,7 +162,7 @@ Mở thư mục chứa đầy đủ DB chính, các mảnh và tệp liên quan.
 |---|---|
 | Xuất mesh (1.4) | 8 mesh thật xuất OBJ/FBX và đọc lại bằng bộ đọc độc lập, hình học khớp; hai mẫu desktop đều xuất liên tiếp thành công |
 | FBX hoạt ảnh (1.4) | Đọc lại 6 mẫu FBX tổng hợp; kiểm tra bộ xương, đường cong gốc, clip ghi đè và phát hoạt ảnh tại thời điểm mẫu |
-| Nhập / xem theo yêu cầu | Kiểm tra lần lượt 20 DB; 704.337 hàng tài nguyên, hash nguồn không đổi và không nạp dữ liệu media xem trước khi nhập; [phạm vi và giới hạn](docs/LAZY-PREVIEW-VALIDATION.md) |
+| Nhập / xem theo yêu cầu | Kiểm tra lần lượt 20 DB; 704.337 hàng tài nguyên, hash nguồn không đổi và không nạp dữ liệu media xem trước khi nhập |
 | Chỉ mục / đồng bộ desktop (1.3) | 41 kiểm tra chỉ mục và 22 kiểm tra desktop; ảnh CDN thật, phát hiện ngầm, xóa bộ nhớ đệm, ba ngôn ngữ và làm mới domino |
 | Nhận dạng và quét đệ quy | 27 kiểm tra; tìm đủ 14 DB/mảnh qua 12 cấp thư mục |
 | Đóng gói lại không sửa đổi | 16 kiểm tra trên hai gói; đầu ra nền giống từng byte |
@@ -172,13 +170,13 @@ Mở thư mục chứa đầy đủ DB chính, các mảnh và tệp liên quan.
 | Giao diện thay thế | 11 kiểm tra, gồm chọn đơn và cảnh báo Beta đa ngôn ngữ |
 | Worker / desktop BNK | 8 / 9 kiểm tra; xác minh sáu mục phương tiện nhúng trong bank mẫu |
 
-Đây là kết quả hồi quy trong phạm vi mẫu, không khẳng định hỗ trợ mọi phiên bản game hay codec. Một số script tích hợp cần thư mục mẫu riêng và báo cáo sinh cục bộ. Đọc [đầu vào xây dựng](docs/BUILD.md) trước khi chạy.
+Đây là kết quả hồi quy trong phạm vi mẫu, không khẳng định hỗ trợ mọi phiên bản game hay codec. Một số script tích hợp cần thư mục mẫu riêng và báo cáo sinh cục bộ.
 
 <a id="attribution"></a>
 ## Ghi công và phân phối
 
-Mã gốc của HOK BetaStudio được cấp phép theo [MIT](LICENSE). Dựa trên bộ đọc Studio-HoK / AssetStudio; giữ [thông báo MIT thượng nguồn](vendor/Studio-HoK/LICENSE). Giấy phép này không cấp phép lại mã bên thứ ba, tệp nhị phân, hình ảnh game hay nhãn hiệu. Xem [phạm vi giấy phép](docs/LICENSING.md), [thông báo tài nguyên](assets/licenses/SOURCES.txt) và [thông báo âm thanh](assets/licenses/media/NOTICE.txt).
+Mã gốc của HOK BetaStudio được cấp phép theo [MIT](LICENSE). Dựa trên bộ đọc Studio-HoK / AssetStudio; giữ [thông báo MIT thượng nguồn](vendor/Studio-HoK/LICENSE). Giấy phép này không cấp phép lại mã bên thứ ba, tệp nhị phân, hình ảnh game hay nhãn hiệu. Xem [thông báo tài nguyên](assets/licenses/SOURCES.txt) và [thông báo âm thanh](assets/licenses/media/NOTICE.txt).
 
 Biểu tượng huy hiệu kèm chữ HOK là ý tưởng tạo cho dự án, không phải logo game chính thức. Tên Honor of Kings, nhân vật, hình ảnh và nhãn hiệu thuộc chủ sở hữu tương ứng; đây là dự án độc lập. Ảnh chụp minh họa công cụ không cấp quyền phân phối lại nội dung game trong ảnh.
 
-Chỉ xử lý tài nguyên bạn được phép sử dụng. Việc công khai không chứng minh đã hoàn tất kiểm tra phân phối: quyền hình ảnh, quyền phân phối FBX/FMOD/codec native và nghĩa vụ mã nguồn tương ứng của FFmpeg vẫn chưa được xác minh trong [danh sách kiểm tra phát hành](docs/RELEASE-CHECKLIST.md). Kho này không cấp giấy phép chung cho các thành phần đó.
+Chỉ xử lý tài nguyên bạn được phép sử dụng. Việc công khai không cấp quyền phân phối lại hình ảnh game hoặc thành phần bên thứ ba; kho này không cấp giấy phép chung cho các nội dung đó.

@@ -17,11 +17,11 @@
 
 <!-- README-I18N:END -->
 
-Version **1.4** adds on-demand previews, memory-aware DB workers and reference-aware Mesh/animation FBX export. See the [release notes](docs/releases/1.4/RELEASE-NOTES.md). Binary links below become available when the 1.4 Release attachments are published; source updates do not publish binaries automatically.
+Version **1.4** adds on-demand previews, memory-aware DB workers and reference-aware Mesh/animation FBX export. Binary links below become available when the 1.4 Release attachments are published; source updates do not publish binaries automatically.
 
 **[Download installer 1.4](https://github.com/Alanshown/HOK-BetaStudio/releases/download/1.4/HOK-BetaStudio-1.4-win-x64-setup.exe) · [Download portable ZIP 1.4](https://github.com/Alanshown/HOK-BetaStudio/releases/download/1.4/HOK-BetaStudio-1.4-win-x64-portable.zip)**
 
-Windows x64 · Source version 1.4 · [Installation & checksums](docs/INSTALL.md) · [MIT license](LICENSE)
+Windows x64 · Source version 1.4 · [MIT license](LICENSE)
 
 Browse DB packages by hero and skin, inspect Unity and non-Unity entries, preview models and audio, and export selected assets in batches. A C# backend keeps parsing, previews and exports outside the interface process.
 
@@ -45,7 +45,7 @@ Browse DB packages by hero and skin, inspect Unity and non-Unity entries, previe
 
 - **Browse before importing.** The local catalog shows heroes and skins on startup. Hero and skin cards use a diagonal domino entrance, with reduced-motion accessibility support.
 - **Resource synchronization (1.3).** Portraits load from indexed HTTPS URLs. Startup reads the applied local index and silently fetches and validates the official catalogs. Only a validated difference reveals the animated **Resource sync** button. Applying it clears imported DB caches and staged replacements, returns to the hero catalog, and refreshes portraits with the diagonal domino transition. Original DBs and completed exports remain untouched; network failure retains the applied index.
-- **Open files, open a folder, or drag them in.** Ordinary subdirectories are scanned recursively without a hard-coded depth limit. Junctions and symbolic links are skipped to avoid loops; inaccessible paths are reported.
+- **Import DB files or folders.** Drag one or more `.db` files directly onto the app window, or use **Open Files** to select them. You can also drag a folder onto the window or choose **Open Folder**; ordinary subdirectories are scanned recursively without a hard-coded depth limit. Keep a package’s main DB, shards and related files together. Junctions and symbolic links are skipped to avoid loops; inaccessible paths are reported.
 - **Match by filename.** `3200010504.db` → skin `10504` → hero `105`. Numeric shard suffixes such as `_0` are handled separately. Recognized extensionless DBs are accepted after signature checking.
 - **Default skins.** IDs ending in `00`, such as `10500`, use the hero portrait and the label “Default skin”. Unknown hero and skin IDs remain visible with stable placeholders.
 - **Inspect the imported scope.** Only matching heroes and skins are shown after import, with their source DB filenames. Search by name or ID, filter asset types, page through results and batch-select assets.
@@ -110,7 +110,7 @@ HOK-BetaStudio/
 ├── frontend/                # React + TypeScript + Three.js
 ├── vendor/Studio-HoK/        # upstream C# source and attribution
 ├── assets/                  # UI assets, catalog and license notices
-├── docs/                    # documentation and real screenshots
+├── docs/images/             # screenshots and project icon
 ├── tooling/                 # build, packaging and verification scripts
 ├── README.md
 ├── README.zh.md
@@ -135,7 +135,7 @@ dotnet run --project backend/Hok.Contracts.Tests -c Release -- .
 dotnet run --project backend/Hok.Catalog.Tests -c Release -- .
 ```
 
-Source compilation and a complete desktop distribution are separate steps. See [build inputs](docs/BUILD.md) for native FBX/FMOD/codec helpers, media tools, artwork and the current packaging layout. Do not copy third-party binaries into the Git repository.
+Source compilation and a complete desktop distribution are separate steps. Native FBX/FMOD/codec helpers and media tools are separate build inputs; check their own license terms and do not copy third-party binaries into the Git repository.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tooling/build-desktop.ps1 -OutputDirectory build/HOK-BetaStudio-1.4-win-x64
@@ -144,16 +144,14 @@ powershell -ExecutionPolicy Bypass -File tooling/package-desktop.ps1 -BuildDirec
 
 The separately maintained demonstration page is intentionally excluded from this repository. The images above are real desktop screenshots.
 
-For maintainers: [PowerShell guide to commits, branches, pushing and merging PRs (Chinese)](docs/GIT-PR-GUIDE.zh.md).
-
 <a id="download"></a>
 ## Download and use
 
-Choose the Setup installer or portable ZIP from the [Release page](https://github.com/Alanshown/HOK-BetaStudio/releases), using the version actually listed there. A source-code update does not automatically publish binary attachments. GitHub’s automatic **Source code** downloads are not runnable applications. See [installation, SHA-256 verification and troubleshooting](docs/INSTALL.md).
+Choose the Setup installer or portable ZIP from the [Release page](https://github.com/Alanshown/HOK-BetaStudio/releases), using the version actually listed there. A source-code update does not automatically publish binary attachments. GitHub’s automatic **Source code** downloads are not runnable applications.
 
 Extract the **whole portable ZIP** and run `HOK BetaStudio.exe`, or use the Windows installer. Do not move the EXE away from its `worker`, `ui` and `assets` folders. [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download) is required even with the self-contained .NET package; Setup does not install it automatically. Packages are not currently code-signed.
 
-Open a folder containing the complete main DB, shards and related files. Choose a hero, a skin and an asset. Use the preview or export selection actions. Keep original packages backed up, especially when trying Beta rebuilding.
+To import, drag one or more `.db` files—including the main DB and any shard files—directly onto the app window, or use the app’s **Open File** action to select them. You can instead drag a folder into the window or choose **Open Folder** for a recursive scan. Keep `record.bytes` and other package companions accessible alongside the DB files. After import, choose a hero, skin and asset, then preview or export it. Keep original packages backed up, especially when trying Beta rebuilding.
 
 <a id="verification"></a>
 ## Verification
@@ -164,7 +162,7 @@ The screenshots are captured from the packaged desktop application using local `
 |---|---|
 | Mesh export (1.4) | 8 real meshes exported to OBJ and FBX and independently re-imported; matching geometry; both desktop samples passed consecutive exports |
 | Animated FBX (1.4) | 6 synthetic FBX fixtures re-imported; rig, root curves, override clips and sampled animation playback verified |
-| On-demand import / previews | 20 DBs tested sequentially; 704,337 visible rows, unchanged source hashes and zero explicit preview-media bytes materialized at import; [scope and limits](docs/LAZY-PREVIEW-VALIDATION.md) |
+| On-demand import / previews | 20 DBs tested sequentially; 704,337 visible rows, unchanged source hashes and zero explicit preview-media bytes materialized at import |
 | Resource index / desktop synchronization (1.3) | 41 index checks and 22 desktop checks; actual CDN images, silent detection, cache cleanup, three languages and domino refresh |
 | Identity and recursive scanner | 27 checks; 14 DB/shard files found through 12 nested levels |
 | Zero-change rebuild baseline | 16 checks across both packages; byte-identical baseline output |
@@ -172,13 +170,13 @@ The screenshots are captured from the packaged desktop application using local `
 | Replacement desktop UI | 11 checks, including single-selection actions and localized Beta warnings |
 | BNK worker / desktop | 8 / 9 checks; six embedded media entries verified in the sample bank |
 
-These are scoped regression results, not a claim of support for every game version or codec. Some integration scripts require private fixture directories and locally generated reports. See [build inputs](docs/BUILD.md) before running them.
+These are scoped regression results, not a claim of support for every game version or codec. Some integration scripts require private fixture directories and locally generated reports.
 
 <a id="attribution"></a>
 ## Attribution and distribution
 
-Original HOK BetaStudio code is available under the [MIT license](LICENSE). Based on Studio-HoK / AssetStudio readers; preserve the [upstream MIT notice](vendor/Studio-HoK/LICENSE). This license does not relicense third-party code, binaries, game artwork or trademarks. See [license scope](docs/LICENSING.md), [asset notices](assets/licenses/SOURCES.txt) and [media notices](assets/licenses/media/NOTICE.txt).
+Original HOK BetaStudio code is available under the [MIT license](LICENSE). Based on Studio-HoK / AssetStudio readers; preserve the [upstream MIT notice](vendor/Studio-HoK/LICENSE). This license does not relicense third-party code, binaries, game artwork or trademarks. See [asset notices](assets/licenses/SOURCES.txt) and [media notices](assets/licenses/media/NOTICE.txt).
 
 The HOK crest-plus-text app icon is a generated project concept, not an official game logo. Honor of Kings names, characters, artwork and trademarks belong to their respective owners; this is an independent project. Screenshots illustrate the tool and do not grant rights to redistribute the depicted game content.
 
-Only inspect and export material you are authorized to use. Publication does not establish distribution clearance: game-art permissions, native FBX/FMOD/codec redistribution checks and FFmpeg corresponding-source obligations remain unverified in the [release checklist](docs/RELEASE-CHECKLIST.md). No blanket license for those components is implied by this repository.
+Only inspect and export material you are authorized to use. Publication does not establish distribution clearance. No blanket license for game artwork or third-party components is implied by this repository.
